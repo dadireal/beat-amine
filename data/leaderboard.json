@@ -1,0 +1,66 @@
+[
+  {
+    "id": "p-mdtacrkx",
+    "name": "لاعب",
+    "score": 29546,
+    "hits": 429,
+    "kos": 5,
+    "maxCombo": 93
+  },
+  {
+    "id": "p-oz8527ca",
+    "name": "لاعب",
+    "score": 3376,
+    "hits": 52,
+    "kos": 4,
+    "maxCombo": 14
+  },
+  {
+    "id": "p-oxbg54z8",
+    "name": "رامي QA",
+    "score": 925,
+    "hits": 8,
+    "kos": 1,
+    "maxCombo": 5
+  },
+  {
+    "id": "p-qdrh79zp",
+    "name": "رامي QA",
+    "score": 521,
+    "hits": 5,
+    "kos": 1,
+    "maxCombo": 5
+  },
+  {
+    "id": "seed-1",
+    "name": "أحمد 🔥",
+    "score": 480,
+    "hits": 22,
+    "kos": 1,
+    "maxCombo": 8
+  },
+  {
+    "id": "seed-2",
+    "name": "سعد 😎",
+    "score": 290,
+    "hits": 14,
+    "kos": 0,
+    "maxCombo": 5
+  },
+  {
+    "id": "seed-3",
+    "name": "كريم 😂",
+    "score": 150,
+    "hits": 9,
+    "kos": 0,
+    "maxCombo": 4
+  },
+  {
+    "id": "qa-test-1",
+    "name": "QA Bot",
+    "score": 100,
+    "hits": 5,
+    "kos": 0,
+    "maxCombo": 3
+  }
+]

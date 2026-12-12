@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>اضرب أمين! | Beat Amine 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="lang-ar">
+  <div id="game-root">
+    <!-- Fullscreen 3D Office Canvas -->
+    <canvas id="game-canvas" aria-label="Beat Amine 3D Arena"></canvas>
+
+    <!-- Screen Flash & Rage Border FX -->
+    <div id="screen-flash" class="screen-flash" aria-hidden="true"></div>
+    <div id="rage-border" class="rage-border hidden" aria-hidden="true"></div>
+
+    <!-- Combo Milestone Banner -->
+    <div id="combo-banner" class="combo-banner hidden" aria-live="polite"></div>
+
+    <!-- Floating Damage / Coin / Comic Popups -->
+    <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+
+    <!-- Amine Speech Bubble -->
+    <div id="speech-bubble" class="speech-bubble hidden" role="status" aria-live="polite">
+      <span id="speech-text"></span>
+    </div>
+
+    <!-- Ultra-Compact Single-Cluster Top HUD -->
+    <header id="top-hud" class="top-hud">
+      <div class="hud-glass">
+        <div class="hud-row-1">
+          <div class="boss-title-group">
+            <span id="boss-level" class="level-pill">Lv.1</span>
+            <h1 id="boss-name" class="boss-name">أمين الكسول</h1>
+          </div>
+
+          <div class="hud-right-group">
+            <div class="coin-chip" title="Coins / العملات">
+              <span class="coin-dot">🪙</span>
+              <strong id="coins-val">0</strong>
+            </div>
+
+            <div id="combo-badge" class="combo-chip hidden">
+              <span id="combo-count">x2</span>
+            </div>
+
+            <button
+              id="btn-leaderboard"
+              class="glass-icon-btn"
+              type="button"
+              title="Leaderboard / لوحة الأصدقاء"
+              aria-label="Friends Leaderboard"
+            >
+              🏆
+            </button>
+
+            <button
+              id="btn-shop"
+              class="glass-icon-btn"
+              type="button"
+              title="Shop & Upgrades / المتجر والتطوير"
+              aria-label="Shop and Upgrades"
+            >
+              🛒
+            </button>
+
+            <button
+              id="btn-settings"
+              class="glass-icon-btn"
+              type="button"
+              popovertarget="settings-popover"
+              title="Settings / الإعدادات"
+              aria-label="Settings"
+            >
+              ⚙️
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-row-2">
+          <div class="hp-bar-wrap" aria-label="Amine Health">
+            <div id="hp-trail" class="hp-trail"></div>
+            <div id="hp-fill" class="hp-fill"></div>
+            <span id="hp-text" class="hp-text">250 / 250</span>
+          </div>
+
+          <div class="rage-meter-wrap" title="Rage Meter / عداد الغضب">
+            <div class="rage-track">
+              <div id="rage-fill" class="rage-fill"></div>
+            </div>
+            <span id="rage-label" class="rage-label">🔥 0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prank Status Pill (visible only when rope/chair/bald active) -->
+      <div id="prank-pill" class="prank-pill hidden"></div>
+
+      <!-- Native Popover Settings Menu -->
+      <div id="settings-popover" popover class="settings-popover">
+        <div class="popover-title" id="settings-title">الإعدادات</div>
+        <div class="popover-grid">
+          <button id="btn-theme" class="popover-action" type="button" title="Theme / تغيير الجو">
+            <span class="pa-icon" id="theme-icon">🏢</span>
+            <span class="pa-label" id="theme-label">الجو</span>
+          </button>
+          <button id="btn-mute" class="popover-action" type="button" title="Mute / كتم الصوت">
+            <span class="pa-icon" id="mute-icon">🔊</span>
+            <span class="pa-label" id="mute-label">الصوت</span>
+          </button>
+          <button id="btn-lang" class="popover-action" type="button" title="AR / EN">
+            <span class="pa-icon">🌐</span>
+            <span class="pa-label" id="lang-label">EN</span>
+          </button>
+          <button id="btn-reload" class="popover-action" type="button" title="Reload Amine / تحديث أمين">
+            <span class="pa-icon">↻</span>
+            <span class="pa-label" id="reload-label">تحديث</span>
+          </button>
+          <button id="btn-reset" class="popover-action" type="button" title="Reset Amine / إعادة أمين">
+            <span class="pa-icon">⟲</span>
+            <span class="pa-label" id="reset-label">إعادة</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sleek Translucent Bottom Weapon Rail -->
+    <footer id="bottom-dock" class="bottom-dock">
+      <div class="dock-header">
+        <div class="dock-title-group">
+          <span id="dock-title" class="dock-title">صفعة وسحب</span>
+          <span id="weapon-tip" class="weapon-tip">اضغط للصفع أو اسحب لرمي أمين وهزّه للعملات!</span>
+        </div>
+        <button id="btn-unlock-all" class="unlock-all-pill" type="button">
+          🔓 <span id="unlock-all-label">فتح الكل</span>
+        </button>
+      </div>
+
+      <div class="weapon-carousel" dir="ltr">
+        <button id="btn-dock-prev" class="dock-arrow" type="button" aria-label="Scroll weapons left">‹</button>
+        <div id="weapon-list" class="weapon-list" role="tablist" aria-label="Weapons"></div>
+        <button id="btn-dock-next" class="dock-arrow" type="button" aria-label="Scroll weapons right">›</button>
+      </div>
+    </footer>
+
+    <!-- Modern Frosted-Glass Start Overlay -->
+    <div id="start-overlay" class="overlay start-overlay">
+      <div class="glass-modal start-card">
+        <div class="modal-badge">🥊 AMINE 3D ARCADE</div>
+        <h2 id="start-title" class="modal-title">اضرب أمين! 👊</h2>
+        <p id="start-subtitle" class="modal-subtitle">صديقنا على إنستغرام جاهز للضرب! 😂</p>
+        <div id="loading-status" class="loading-status">
+          <span class="spinner"></span>
+          <span id="loading-text">جاري تحميل أمين...</span>
+        </div>
+        <button id="btn-start" class="primary-cta hidden" type="button">
+          💥 <span id="start-cta-text">ابدأ ضرب أمين!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modern Frosted-Glass KO Overlay -->
+    <div id="ko-overlay" class="overlay ko-overlay hidden" role="dialog" aria-modal="true">
+      <div class="glass-modal ko-card">
+        <div class="modal-badge ko-badge">K.O! 💥</div>
+        <h2 id="ko-title" class="modal-title">تم سحق أمين! 🏆</h2>
+        <p id="ko-subtitle" class="modal-subtitle">Amine Knocked Out!</p>
+
+        <div class="ko-stats-grid">
+          <div class="ko-stat-box">
+            <span id="ko-hits-label" class="ko-stat-lbl">الضربات</span>
+            <strong id="ko-hits-val" class="ko-stat-val">0</strong>
+          </div>
+          <div class="ko-stat-box">
+            <span id="ko-combo-label" class="ko-stat-lbl">أعلى كومبو</span>
+            <strong id="ko-combo-val" class="ko-stat-val">x0</strong>
+          </div>
+          <div class="ko-stat-box reward">
+            <span id="ko-reward-label" class="ko-stat-lbl">المكافأة</span>
+            <strong id="ko-reward" class="ko-stat-val">+120 🪙</strong>
+          </div>
+        </div>
+
+        <button id="btn-next-boss" class="primary-cta ko-cta" type="button">
+          ➡️ <span id="next-boss-text">أمين المستوى التالي!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Friends Leaderboard Modal -->
+    <div id="leaderboard-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="glass-modal sheet-modal">
+        <div class="sheet-header">
+          <h2 id="lb-title" class="sheet-title">🏆 لوحة الأصدقاء</h2>
+          <button id="btn-close-leaderboard" class="glass-icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div class="name-row">
+          <input
+            id="player-name-input"
+            class="name-input"
+            type="text"
+            maxlength="24"
+            placeholder="اكتب اسمك..."
+            autocomplete="off"
+          />
+          <button id="btn-save-name" class="save-name-btn" type="button">حفظ</button>
+        </div>
+
+        <div id="leaderboard-list" class="sheet-list"></div>
+      </div>
+    </div>
+
+    <!-- Upgrades & Amine Skins Shop Modal -->
+    <div id="shop-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+      <div class="glass-modal sheet-modal">
+        <div class="sheet-header">
+          <h2 id="shop-title" class="sheet-title">🛒 المتجر والتطوير</h2>
+          <div class="shop-header-right">
+            <div class="coin-chip">
+              <span>🪙</span>
+              <strong id="shop-coins-val">0</strong>
+            </div>
+            <button id="btn-close-shop" class="glass-icon-btn" type="button" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="segmented-tabs" role="tablist">
+          <button id="tab-upgrades" class="seg-tab active" type="button" role="tab" aria-selected="true">
+            ⬆️ <span id="tab-upgrades-label">التطويرات</span>
+          </button>
+          <button id="tab-skins" class="seg-tab" type="button" role="tab" aria-selected="false">
+            🎭 <span id="tab-skins-label">سكنات أمين</span>
+          </button>
+        </div>
+
+        <div id="shop-upgrades-list" class="sheet-list"></div>
+        <div id="shop-skins-list" class="sheet-list hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
