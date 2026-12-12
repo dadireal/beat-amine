@@ -1,1 +1,1 @@
-{ "headers": [{ "source": "/(.*)\\.glb", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }] }
+{ "redirects": [{ "source": "/game", "destination": "/", "permanent": false }, { "source": "/game/", "destination": "/", "permanent": false }], "headers": [{ "source": "/(.*)\\.glb", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }] }
