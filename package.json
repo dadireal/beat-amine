@@ -1,1 +1,2 @@
-{ "name": "beat-amine-3d", "private": true, "type": "module", "scripts": { "start": "node server.mjs" } }
+{ "name": "beat-amine-3d", "private": true, "type": "module", "scripts": { "start": "node dev-server.mjs" } }
+
